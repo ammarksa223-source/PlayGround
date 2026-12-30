@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no" />
+  <title>Ancestors — The Human Odyssey</title>
+  <style>
+    :html,body{margin:0;overflow:hidden;background:#0b1410;font-family:'Cinzel',Georgia,'Times New Roman',serif;-webkit-tap-highlight-color:transparent}canvas{display:block;width:100%;height:100%}
+    #hud{position:fixed;inset:0;pointer-events:none;color:#e8dfc8;text-shadow:0 2px 10px rgba(0,0,0,.75)}#topbar{position:absolute;top:20px;left:50%;transform:translateX(-50%);text-align:center;width:min(520px,56vw)}
+    #title{font-size:clamp(15px,1.9vw,23px);letter-spacing:.4em;text-transform:uppercase;color:#c9b17a}#title b{color:#e8dfc8;font-weight:500}
+    .bar{height:7px;margin:8px auto 0;width:100%;background:rgba(0,0,0,.6);border:1px solid rgba(201,177,122,.3);border-radius:10px;overflow:hidden}#progress{height:100%;width:8%;background:linear-gradient(90deg,#7a522d,#e8c47a);box-shadow:0 0 14px #d9a441;transition:.4s}
+    #objective{position:absolute;left:24px;bottom:74px;font-size:13px;letter-spacing:.16em;text-transform:uppercase}.objective-line{font-family:'Manrope',Arial,sans-serif;font-size:11px;margin-top:6px;color:#c9c3ae}
+    #needs{position:absolute;right:24px;bottom:74px;text-align:right}.need{margin:9px 0;font-family:'Manrope',Arial,sans-serif;font-size:11px;text-transform:uppercase;letter-spacing:.16em}
+    .meter{display:inline-block;width:100px;height:5px;margin-left:10px;background:rgba(0,0,0,.65);vertical-align:middle;border:1px solid rgba(255,255,255,.12)}.meter i{display:block;height:100%;background:#a8bd78;transition:.3s}
+    #prompt{position:absolute;left:50%;bottom:124px;transform:translateX(-50%);padding:10px 18px;border:1px solid rgba(255,246,200,.3);background:rgba(6,18,12,.75);font-family:'Manrope',Arial,sans-serif;font-size:12.5px;letter-spacing:.09em;opacity:0;transition:.25s;border-radius:10px}#prompt.show{opacity:1}
+    #controls{position:absolute;right:22px;top:22px;font-family:'Manrope',Arial,sans-serif;font-size:10px;text-align:right;letter-spacing:.16em;color:rgba(255,255,255,.52);line-height:1.6}
+    #start{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;background:radial-gradient(circle at 50% 55%,rgba(45,65,42,.4),rgba(2,9,6,.96));pointer-events:auto;z-index:20}#start h1{font-size:clamp(40px,7.5vw,90px);font-weight:500;margin:0;color:#dccf9b;letter-spacing:.08em;text-shadow:0 6px 30px rgba(0,0,0,.8)}#start h2{font-size:clamp(13px,1.8vw,20px);font-weight:400;letter-spacing:.6em;margin:10px 0 46px;color:#b8ac7c;text-transform:uppercase}#start button{width:250px;padding:16px;border:1px solid #d4bf8a;background:rgba(28,48,30,.78);color:#f1ead9;font:13px 'Manrope',Arial;text-transform:uppercase;letter-spacing:.4em;cursor:pointer;border-radius:4px}#start button:disabled{opacity:.55;cursor:not-allowed}#start p{font:11px 'Manrope',Arial;letter-spacing:.16em;color:#9aa38c;margin-top:18px}
+    #touch{display:none;position:absolute;left:16px;bottom:16px;width:130px;height:130px;border:1px solid rgba(255,255,255,.14);border-radius:50%;pointer-events:auto}#stick{position:absolute;width:52px;height:52px;left:39px;top:39px;border-radius:50%;background:rgba(224,211,157,.22);border:1px solid rgba(255,255,255,.32)}#act{display:none;position:absolute;right:20px;bottom:22px;width:86px;height:86px;border-radius:50%;border:1px solid rgba(255,255,255,.34);background:rgba(86,120,78,.2);color:#e8dfc8;font:12px 'Manrope',Arial;pointer-events:auto}
+    #toast{position:absolute;top:20%;left:50%;transform:translateX(-50%);padding:12px 22px;background:rgba(6,18,12,.78);border-top:1px solid #a3b072;border-bottom:1px solid #a3b072;font-size:14px;letter-spacing:.16em;opacity:0;transition:.5s;border-radius:10px}#toast.show{opacity:1}
+    @media(pointer:coarse),(max-width:720px){#controls{display:none}#touch,#act{display:block}#objective{bottom:156px}#needs{bottom:156px}.need{display:none}.need:first-child{display:block}#topbar{top:10px;width:68%}}
+  </style>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500&family=Manrope:wght@300;400;500;600&display=swap" rel="stylesheet" />
+</head>
+<body>
+<canvas id="c"></canvas><div id="hud"><div id="topbar"><div id="title">Human Evolution<b>·</b>The Odyssey</div><div class="bar"><div id="progress"></div></div></div><div id="controls">WASD · MOVE<br>SHIFT · RUN&nbsp;&nbsp;SPACE · GATHER<br>MOUSE / DRAG · LOOK&nbsp;&nbsp;H · HANDS</div><div id="objective">Migration · 10,000 Years Ago<br><div class="objective-line" id="task">Gather 5 resources to evolve</div></div><div id="needs"><div class="need">Energy <span class="meter"><i id="energy"></i></span></div><div class="need">Thirst <span class="meter"><i id="water"></i></span></div></div><div id="prompt"></div><div id="toast">A new instinct awakens</div><div id="touch"><div id="stick"></div></div><button id="act">Act</button><div id="start"><h1>ANCESTORS</h1><h2>The Human Odyssey</h2><button id="play" disabled>Loading World…</button><p>Find food · Drink from water · Reach the valley</p></div></div>
+<script type="module" src="bundle.js"></script>
+</body>
+</html>
